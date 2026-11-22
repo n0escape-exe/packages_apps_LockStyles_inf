@@ -53,6 +53,6 @@ fun LockStylesTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable 
         shapes = ExpressiveShapes,
         typography = ExpressiveTypography,
     ) {
-        AppWidgetStateProvider(content)
+        content()
     }
 }

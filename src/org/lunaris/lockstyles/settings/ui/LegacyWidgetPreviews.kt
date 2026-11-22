@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 package org.lunaris.lockstyles.settings.ui
 
+import androidx.activity.ComponentActivity
+import android.content.ContextWrapper
 import android.app.ActivityManager
 import android.content.Intent
 import android.content.IntentFilter
@@ -216,5 +218,14 @@ private fun SlotRow(items: List<String>, capacity: Int, shape: androidx.compose.
                 items.forEach { value -> Box(Modifier.weight(1f).fillMaxHeight()) { content(value) } }
             }
         }
+    }
+}
+
+@Composable
+internal fun rememberWidgetLifecycle(): Lifecycle {
+    val context = LocalContext.current
+    return remember(context) {
+        generateSequence(context) { (it as? ContextWrapper)?.baseContext }
+            .filterIsInstance<ComponentActivity>().first().lifecycle
     }
 }

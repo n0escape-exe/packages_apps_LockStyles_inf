@@ -310,47 +310,26 @@ private fun ClockPage(open: (Page) -> Unit, back: () -> Unit) {
 }
 
 @Composable
-fun WidgetsPage(back: () -> Unit, inSheet: Boolean = false, preview: LockScreen? = null,
-        onAppWidgets: (() -> Unit)? = null) {
+fun WidgetsPage(back: () -> Unit, inSheet: Boolean = false, preview: LockScreen? = null) {
     val s = strings()
     val info by Keys.INFO_WIDGETS.state()
-    val extraInfo by Keys.EXTRA_INFO_WIDGETS.state()
     val widgets by Keys.WIDGETS.state()
-    var appWidgetsOpen by remember { mutableStateOf(false) }
     SettingsPage(s(R.string.lockscreen_widgets_title), back, inSheet) {
         group(null, listOf(
-            navRow(s(org.lunaris.lockscreenwidgets.R.string.app_widgets_title),
-                s(R.string.app_widget_browse), Icons.Rounded.Widgets) {
-                onAppWidgets?.invoke() ?: run { appWidgetsOpen = true }
-            },
-        ))
-        group(null, listOf(
-            switchRow(s(R.string.extra_info_title), s(R.string.extra_info_summary), Keys.EXTRA_INFO_WIDGETS),
-        ))
-        if (!extraInfo) group(null, listOf(
             switchRow(s(R.string.lockscreen_display_widgets_title),
                 s(R.string.lockscreen_display_widgets_summary), Keys.INFO_WIDGETS),
         ))
         item {
             WidgetColorGroup(options(R.array.lockscreen_custom_clock_color_mode_entries,
-                R.array.lockscreen_custom_clock_color_mode_values), info || extraInfo)
-        }
-        if (extraInfo) {
-            group(null, listOf(
-                sliderRow(s(R.string.lockscreen_widgets_transparency_title), null,
-                    Keys.WIDGETS_TRANSPARENCY, 0..100, unit = "%"),
-            ))
-            item { InfoWidgetBackgroundPreference() }
-            item { ExtraInfoWidgetsPanel(preview) }
+                R.array.lockscreen_custom_clock_color_mode_values), info)
         }
         group(null, listOf(
             switchRow(s(R.string.lockscreen_widgets_enabled_title),
                 s(R.string.lockscreen_widgets_enabled_summary), Keys.WIDGETS),
         ))
-        if (!extraInfo) item { DeviceInfoPreview() }
+        item { DeviceInfoPreview() }
         item { WidgetSlots(widgets) }
     }
-    if (appWidgetsOpen) AppWidgetsBottomSheet(onDismiss = { appWidgetsOpen = false })
 }
 
 @Composable

@@ -454,10 +454,6 @@ fun LockScreenCard(
                 ClockText(clock, clockHeight, fixedTime = fixedTime, onLight = onLight)
             }
         }
-        ExtraInfoSettingsProvider(extraInfo) {
-            AppWidgetWallpaperLayer(if (showExtraInfo) ExtraInfoWallpaperLayer(clockBottom, wallpaper) else clockBottom)
-            if (showExtraInfo) IndependentInfoWallpaperLayer(wallpaper)
-        }
     }
 }
 

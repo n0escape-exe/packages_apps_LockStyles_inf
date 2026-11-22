@@ -126,7 +126,6 @@ import org.lunaris.lockstyles.R
 import org.lunaris.lockstyles.Shortcuts
 import org.lunaris.lockstyles.settings.ExtraInfoSettingsProvider
 import org.lunaris.lockstyles.settings.ui.AodAvatarSettings
-import org.lunaris.lockstyles.settings.ui.AppWidgetsBottomSheet
 import org.lunaris.lockstyles.settings.ui.ClockFontPicker
 import org.lunaris.lockstyles.settings.ui.DepthPage
 import org.lunaris.lockstyles.settings.ui.SettingsPage
@@ -186,7 +185,6 @@ private fun CustomiseContent(
     var showMaker by remember { mutableStateOf(false) }
     var panelOpen by remember { mutableStateOf(openClock) }
     var tab by remember { mutableStateOf(if (openClock) CustomizerTab.CLOCK else CustomizerTab.WALLPAPER) }
-    var appWidgets by remember { mutableStateOf(false) }
     var fullScreen by remember { mutableStateOf(false) }
     fun openPanel(target: CustomizerTab) { tab = target; panelOpen = true }
     androidx.activity.compose.BackHandler(enabled = fullScreen) { fullScreen = false }
@@ -247,9 +245,6 @@ private fun CustomiseContent(
                 }
             }
         }
-
-        AppWidgetWallpaperLayer(ExtraInfoWallpaperLayer(clockBottom, wallpaper))
-        IndependentInfoWallpaperLayer(wallpaper, fullScreen)
 
         if (!fullScreen) Row(
             Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 20.dp,
@@ -328,8 +323,7 @@ private fun CustomiseContent(
                     CustomizerTab.DEPTH -> DepthPage(back = { panelOpen = false }, inSheet = true,
                         allowPhotoPicking = allowPhotoPicking)
                     CustomizerTab.WIDGETS -> WidgetsPage(back = { panelOpen = false }, inSheet = true,
-                        preview = initial.copy(wallpaper = wallpaper, clock = clock.copy(tuning = tuning)),
-                        onAppWidgets = { appWidgets = true })
+                        preview = initial.copy(wallpaper = wallpaper, clock = clock.copy(tuning = tuning)))
                     CustomizerTab.AVATAR -> SettingsPage(stringResource(R.string.aod_avatar_title),
                         { panelOpen = false }, inSheet = true) {
                         item { AodAvatarSettings(allowPhotoPicking = allowPhotoPicking) }
@@ -339,7 +333,6 @@ private fun CustomiseContent(
         }
     }
 
-    if (appWidgets) AppWidgetsBottomSheet(onDismiss = { appWidgets = false })
     if (askHome) {
         HomeDialog(wallpaper, onDismiss = { askHome = false }, onSkip = {
             askHome = false
